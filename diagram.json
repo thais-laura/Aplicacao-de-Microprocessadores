@@ -1,0 +1,165 @@
+{
+    "version": 1,
+    "author": "Anonymous maker",
+    "editor": "wokwi",
+    "parts": [
+        {
+            "type": "board-esp32-devkit-c-v4",
+            "id": "esp",
+            "top": 19.2,
+            "left": -4.76,
+            "attrs": {}
+        },
+        {
+            "type": "wokwi-dht22",
+            "id": "dht1",
+            "top": 24,
+            "left": -180.9,
+            "rotate": 270,
+            "attrs": {
+                "temperature": "59.6",
+                "humidity": "26"
+            }
+        },
+        {
+            "type": "wokwi-pir-motion-sensor",
+            "id": "pir1",
+            "top": -111.2,
+            "left": -84.18,
+            "attrs": {
+                "delay_time_s": "5",
+                "inhibitTime": "0.05"
+            }
+        },
+        {
+            "type": "wokwi-gnd",
+            "id": "gnd1",
+            "top": 86.4,
+            "left": 172.2,
+            "attrs": {}
+        },
+        {
+            "type": "wokwi-gnd",
+            "id": "gnd2",
+            "top": -9.6,
+            "left": -39,
+            "attrs": {}
+        },
+        {
+            "type": "wokwi-resistor",
+            "id": "r1",
+            "top": 61.55,
+            "left": 115.2,
+            "attrs": {
+                "value": "100"
+            }
+        },
+        {
+            "type": "wokwi-led",
+            "id": "led1",
+            "top": 18,
+            "left": 189,
+            "rotate": 90,
+            "attrs": {
+                "color": "red"
+            }
+        }
+    ],
+    "connections": [
+        [
+            "esp:TX",
+            "$serialMonitor:RX",
+            "",
+            []
+        ],
+        [
+            "esp:RX",
+            "$serialMonitor:TX",
+            "",
+            []
+        ],
+        [
+            "esp:3V3",
+            "pir1:VCC",
+            "red",
+            [
+                "h-47.85",
+                "v-86.4"
+            ]
+        ],
+        [
+            "esp:13",
+            "pir1:OUT",
+            "gold",
+            [
+                "h-38.25",
+                "v-201.6",
+                "h86.54"
+            ]
+        ],
+        [
+            "gnd2:GND",
+            "pir1:GND",
+            "black",
+            [
+                "v0",
+                "h0.26"
+            ]
+        ],
+        [
+            "esp:22",
+            "r1:1",
+            "green",
+            [
+                "h0"
+            ]
+        ],
+        [
+            "gnd1:GND",
+            "led1:C",
+            "black",
+            [
+                "v0"
+            ]
+        ],
+        [
+            "r1:2",
+            "led1:A",
+            "green",
+            [
+                "v0",
+                "h66"
+            ]
+        ],
+        [
+            "dht1:GND",
+            "esp:GND.1",
+            "black",
+            [
+                "h28.8",
+                "v105.6"
+            ]
+        ],
+        [
+            "dht1:SDA",
+            "esp:15",
+            "green",
+            [
+                "h19.2",
+                "v163.1",
+                "h201.6",
+                "v-57.6"
+            ]
+        ],
+        [
+            "dht1:VCC",
+            "esp:3V3",
+            "red",
+            [
+                "h76.8",
+                "v-48"
+            ]
+        ]
+    ],
+    "dependencies": {}
+}

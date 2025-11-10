@@ -1,0 +1,5 @@
+[wokwi]
+version = 1
+board = "esp32-devkit-v1"
+firmware = "sketch.ino"
+diagram = "diagram.json"
